@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1428">
+    <title>Performance Report | HireGenius</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="app-sidebar">
+        <a class="logo" href="index.html">HireGenius</a>
+        <span class="sidebar-caption">Workspace</span>
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+            <a href="dashboard.html" aria-label="Dashboard"><span class="sidebar-icon">⌂</span><span class="sidebar-text">Dashboard</span></a>
+            <a href="resume.html" aria-label="Resume analysis"><span class="sidebar-icon">▤</span><span class="sidebar-text">Resume analysis</span></a>
+            <a href="interview.html" aria-label="Mock interview"><span class="sidebar-icon">◉</span><span class="sidebar-text">Mock interview</span></a>
+            <a href="report.html" class="active" aria-current="page" aria-label="Performance report"><span class="sidebar-icon">▥</span><span class="sidebar-text">Performance report</span></a>
+        </nav>
+        <div class="sidebar-bottom"><div class="sidebar-user"><span class="user-avatar" id="sidebarAvatar">HG</span><span><strong id="sidebarUserName">Your workspace</strong><small>Candidate profile</small></span></div></div>
+    </aside>
+    <div class="app-main">
+        <div class="app-topbar"><span class="topbar-label">Workspace <strong>/ Performance report</strong></span><a href="dashboard.html" class="secondary-btn">Back to dashboard</a></div>
+        <main class="page-container">
+            <div class="page-heading">
+                <div><span class="heading-kicker">Step 03 / reflect and improve</span><h1>Performance report</h1><p>Review your practice summary and decide what to focus on next.</p></div>
+                <a href="interview.html" class="primary-btn">Practice again <span aria-hidden="true">→</span></a>
+            </div>
+
+            <section class="stat-grid" aria-label="Interview scores">
+                <article class="dashboard-card report-score-card">
+                    <span class="stat-label">OVERALL</span><h3>Overall score</h3><p class="score" id="overallScore">--/10</p><span class="score-note">Practice score · Demo</span>
+                </article>
+                <article class="dashboard-card report-score-card">
+                    <span class="stat-label">TECHNICAL</span><h3>Technical knowledge</h3><p class="score" id="technicalScore">--/10</p><span class="score-note">Practice score · Demo</span>
+                </article>
+                <article class="dashboard-card report-score-card">
+                    <span class="stat-label">COMMUNICATION</span><h3>Communication</h3><p class="score" id="communicationScore">--/10</p><span class="score-note">Practice score · Demo</span>
+                </article>
+                <article class="dashboard-card report-score-card">
+                    <span class="stat-label">RELEVANCE</span><h3>Answer relevance</h3><p class="score" id="relevanceScore">--/10</p><span class="score-note">Practice score · Demo</span>
+                </article>
+            </section>
+
+            <section class="section-block report-content-grid">
+                <article class="dashboard-card">
+                    <span class="heading-kicker">Your snapshot</span><h2>Score breakdown</h2>
+                    <div class="report-chart" aria-label="Score breakdown">
+                        <div class="score-chart-item" data-score-source="overallScore"><span>Overall</span><div class="score-chart-track"><i></i></div><strong>--</strong></div>
+                        <div class="score-chart-item" data-score-source="technicalScore"><span>Technical</span><div class="score-chart-track"><i></i></div><strong>--</strong></div>
+                        <div class="score-chart-item" data-score-source="communicationScore"><span>Communication</span><div class="score-chart-track"><i></i></div><strong>--</strong></div>
+                        <div class="score-chart-item" data-score-source="relevanceScore"><span>Answer relevance</span><div class="score-chart-track"><i></i></div><strong>--</strong></div>
+                    </div>
+                    <p class="report-disclaimer">These are placeholder practice scores, not an AI evaluation. AI-based answer evaluation is not connected yet.</p>
+                </article>
+
+                <article class="dashboard-card">
+                    <span class="heading-kicker">Session recap</span><h2>Interview summary</h2>
+                    <p id="summary">Complete a mock interview to view your report.</p>
+                    <div class="report-disclaimer">A report is based on your saved mock interview answers.</div>
+                </article>
+
+                <article class="dashboard-card">
+                    <span class="heading-kicker">Keep building on this</span><h2>Strengths</h2>
+                    <ul id="strengths"><li>Your strengths will appear here.</li></ul>
+                </article>
+                <article class="dashboard-card">
+                    <span class="heading-kicker">Your next focus</span><h2>Areas to improve</h2>
+                    <ul id="weaknesses"><li>Your improvement areas will appear here.</li></ul>
+                </article>
+            </section>
+
+            <section class="section-block">
+                <article class="dashboard-card">
+                    <span class="heading-kicker">Action plan</span><h2>Recommended learning plan</h2>
+                    <ul id="learningPlan">
+                        <li>Practice technical interview questions.</li>
+                        <li>Improve communication skills.</li>
+                        <li>Practice explaining answers clearly.</li>
+                    </ul>
+                </article>
+            </section>
+            <div class="report-actions">
+                <a href="interview.html" class="primary-btn">Practice again <span aria-hidden="true">→</span></a>
+                <a href="dashboard.html" class="secondary-btn">Dashboard</a>
+            </div>
+        </main>
+        <footer><p>© 2026 HireGenius | AI Interview Preparation Assistant</p></footer>
+    </div>
+</div>
+<script src="js/report.js"></script>
+</body>
+</html>

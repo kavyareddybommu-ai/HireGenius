@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1428">
+    <title>Mock Interview | HireGenius</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="app-sidebar">
+        <a class="logo" href="index.html">HireGenius</a>
+        <span class="sidebar-caption">Workspace</span>
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+            <a href="dashboard.html" aria-label="Dashboard"><span class="sidebar-icon">⌂</span><span class="sidebar-text">Dashboard</span></a>
+            <a href="resume.html" aria-label="Resume analysis"><span class="sidebar-icon">▤</span><span class="sidebar-text">Resume analysis</span></a>
+            <a href="interview.html" class="active" aria-current="page" aria-label="Mock interview"><span class="sidebar-icon">◉</span><span class="sidebar-text">Mock interview</span></a>
+            <a href="report.html" aria-label="Performance report"><span class="sidebar-icon">▥</span><span class="sidebar-text">Performance report</span></a>
+        </nav>
+        <div class="sidebar-bottom"><div class="sidebar-user"><span class="user-avatar" id="sidebarAvatar">HG</span><span><strong id="sidebarUserName">Your workspace</strong><small>Candidate profile</small></span></div></div>
+    </aside>
+    <div class="app-main">
+        <div class="app-topbar"><span class="topbar-label">Workspace <strong>/ Mock interview</strong></span><a href="dashboard.html" class="secondary-btn">Back to dashboard</a></div>
+        <main class="page-container">
+            <div class="page-heading">
+                <div><span class="heading-kicker">Step 02 / practice with purpose</span><h1>Mock interview</h1><p>Set up your session, meet each question, and practice at your own pace.</p></div>
+            </div>
+
+            <section class="form-card">
+                <div class="panel-heading">
+                    <div><span class="heading-kicker">Session setup</span><h2>Make it your interview</h2><p>Choose the language, interview style, and difficulty for this practice.</p></div>
+                </div>
+                <div class="interview-settings">
+                    <div>
+                        <label for="interviewLanguage">Interview language</label>
+                        <select id="interviewLanguage">
+                            <option value="en-IN">English</option>
+                            <option value="te-IN">Telugu</option>
+                            <option value="hi-IN">Hindi</option>
+                            <option value="ta-IN">Tamil</option>
+                            <option value="kn-IN">Kannada</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="interviewType">Interview type</label>
+                        <select id="interviewType">
+                            <option value="technical">Technical interview</option>
+                            <option value="hr">HR interview</option>
+                            <option value="behavioral">Behavioral interview</option>
+                            <option value="aptitude">Aptitude interview</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="difficulty">Difficulty level</label>
+                        <select id="difficulty">
+                            <option value="beginner">Beginner</option>
+                            <option value="intermediate">Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="interviewMode">Interview mode</label>
+                        <select id="interviewMode">
+                            <option value="text">Text interview</option>
+                            <option value="voice">Voice interview</option>
+                        </select>
+                    </div>
+                    <div class="settings-action">
+                        <button class="primary-btn" id="startInterviewBtn" type="button">Start mock interview <span aria-hidden="true">→</span></button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="form-card interview-workspace" id="interviewArea">
+                <div class="session-header">
+                    <div>
+                        <span class="heading-kicker">Your interview session</span>
+                        <h2>Take a moment. You’ve got this.</h2>
+                    </div>
+                    <div>
+                        <span class="interview-timer" aria-label="Elapsed interview time">◷ <span id="interviewTimer">00:00</span></span>
+                        <span class="session-live" id="sessionLive">Ready to begin</span>
+                    </div>
+                </div>
+                <p id="interviewStatus" role="status" aria-live="polite">Your AI-powered interview will appear here after you start.</p>
+
+                <div class="question-card">
+                    <div class="question-meta"><span id="questionNumber">Question 0</span><span>Take your time to think it through</span></div>
+                    <h3 id="questionText">Waiting for your first question...</h3>
+                </div>
+
+                <label for="answerInput">Your answer</label>
+                <textarea id="answerInput" placeholder="Type your answer here, or use voice controls to respond..."></textarea>
+
+                <div class="interview-controls">
+                    <button class="primary-btn control-muted" id="speakQuestionBtn" type="button">Listen to question</button>
+                    <button class="primary-btn control-muted" id="startVoiceBtn" type="button">Start speaking</button>
+                    <button class="primary-btn control-muted" id="stopVoiceBtn" type="button">Stop voice</button>
+                    <button class="primary-btn" id="submitAnswerBtn" type="button">Submit answer <span aria-hidden="true">→</span></button>
+                </div>
+                <p id="voiceStatus" role="status" aria-live="polite"></p>
+                <p id="answerFeedback" role="status" aria-live="polite"></p>
+            </section>
+
+            <section class="section-block">
+                <div class="panel-heading"><div><span class="heading-kicker">Live session</span><h2>Your progress</h2></div></div>
+                <div class="dashboard-card interview-progress-card">
+                    <p id="progressText">0 of 5 questions completed</p>
+                    <div class="progress-bar"><div class="progress-fill" id="interviewProgress" style="width: 0%"></div></div>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="panel-heading"><div><span class="heading-kicker">Session notes</span><h2>Your answer history</h2></div></div>
+                <div id="answerHistory"><p class="empty-results">Your submitted answers will appear here.</p></div>
+            </section>
+            <a href="dashboard.html" class="secondary-btn">← Back to dashboard</a>
+        </main>
+        <footer><p>© 2026 HireGenius | AI Interview Preparation Assistant</p></footer>
+    </div>
+</div>
+<script src="js/interview.js"></script>
+</body>
+</html>

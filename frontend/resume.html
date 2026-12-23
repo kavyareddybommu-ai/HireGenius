@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1428">
+    <title>Resume Analysis | HireGenius</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="app-sidebar">
+        <a class="logo" href="index.html">HireGenius</a>
+        <span class="sidebar-caption">Workspace</span>
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+            <a href="dashboard.html" aria-label="Dashboard"><span class="sidebar-icon">⌂</span><span class="sidebar-text">Dashboard</span></a>
+            <a href="resume.html" class="active" aria-current="page" aria-label="Resume analysis"><span class="sidebar-icon">▤</span><span class="sidebar-text">Resume analysis</span></a>
+            <a href="interview.html" aria-label="Mock interview"><span class="sidebar-icon">◉</span><span class="sidebar-text">Mock interview</span></a>
+            <a href="report.html" aria-label="Performance report"><span class="sidebar-icon">▥</span><span class="sidebar-text">Performance report</span></a>
+        </nav>
+        <div class="sidebar-bottom"><div class="sidebar-user"><span class="user-avatar" id="sidebarAvatar">HG</span><span><strong id="sidebarUserName">Your workspace</strong><small>Candidate profile</small></span></div></div>
+    </aside>
+    <div class="app-main">
+        <div class="app-topbar"><span class="topbar-label">Workspace <strong>/ Resume analysis</strong></span><a href="dashboard.html" class="secondary-btn">Back to dashboard</a></div>
+        <main class="page-container">
+            <div class="page-heading resume-heading">
+                <div><span class="heading-kicker">Step 01 / understand your fit</span><h1>Resume analysis</h1><p>See how your resume aligns with the role you want, with insights powered by Gemini.</p></div>
+            </div>
+
+            <div class="resume-layout">
+                <section class="form-card resume-card resume-upload-card">
+                    <span class="heading-kicker">01 / Your resume</span>
+                    <h2>Upload your resume</h2>
+                    <p>PDF or DOCX · Maximum file size 5 MB</p>
+                    <label class="resume-dropzone" for="resumeFile">
+                        <span class="resume-drop-icon" aria-hidden="true">↑</span>
+                        <strong>Drop your resume here</strong>
+                        <span>or <span class="browse-label">browse files</span> to upload</span>
+                        <input type="file" id="resumeFile" accept=".pdf,.docx" aria-label="Choose a PDF or DOCX resume">
+                    </label>
+                    <div class="resume-file-row">
+                        <p id="resumeFileName" aria-live="polite">No resume selected.</p>
+                        <button type="button" class="remove-file-btn" id="removeResumeBtn" hidden>Remove file</button>
+                    </div>
+                    <p class="resume-privacy">Your file is sent to the configured HireGenius backend for analysis.</p>
+                </section>
+
+                <section class="form-card resume-card">
+                    <span class="heading-kicker">02 / Target role</span>
+                    <h2>Give your analysis context</h2>
+                    <p>Add the role description so the analysis can focus on the opportunity.</p>
+                    <label for="targetRole">Target job role</label>
+                    <input type="text" id="targetRole" placeholder="Example: Data Analyst" required>
+                    <label for="jobDescription">Job description</label>
+                    <textarea id="jobDescription" placeholder="Paste the complete job description here..." required></textarea>
+                    <button type="button" class="primary-btn analyze-btn" id="analyzeBtn">
+                        <span class="analyze-btn-label">Analyze my resume</span><span aria-hidden="true">→</span>
+                    </button>
+                    <p id="uploadMessage" class="resume-message" role="status" aria-live="polite"></p>
+                    <div id="analysisLoading" class="analysis-loading" role="status" hidden>
+                        <span class="loading-spinner" aria-hidden="true"></span>
+                        <span>Gemini is reviewing your resume. This may take a moment...</span>
+                    </div>
+                </section>
+            </div>
+
+            <section class="resume-results-section">
+                <div class="results-heading">
+                    <span class="heading-kicker">03 / Your insights</span>
+                    <h2>Resume match and recommendations</h2>
+                    <p>Your personalized analysis will appear here after you submit your resume.</p>
+                </div>
+                <div id="analysisResults" class="analysis-grid" aria-live="polite">
+                    <p class="empty-results">Upload a resume and add the target role details to get started.</p>
+                </div>
+                <div id="preparationPlan" class="form-card preparation-card" hidden>
+                    <h2>Personalized preparation plan</h2>
+                    <div id="preparationPlanContent"></div>
+                </div>
+            </section>
+            <a href="dashboard.html" class="secondary-btn">← Back to dashboard</a>
+        </main>
+        <footer><p>© 2026 HireGenius | AI Interview Preparation Assistant</p></footer>
+    </div>
+</div>
+<script src="js/resume.js"></script>
+</body>
+</html>

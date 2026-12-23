@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0d1428">
+    <title>Dashboard | HireGenius</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-layout">
+    <aside class="app-sidebar">
+        <a class="logo" href="index.html">HireGenius</a>
+        <span class="sidebar-caption">Workspace</span>
+        <nav class="sidebar-nav" aria-label="Workspace navigation">
+            <a href="dashboard.html" class="active" aria-current="page" aria-label="Dashboard"><span class="sidebar-icon">⌂</span><span class="sidebar-text">Dashboard</span></a>
+            <a href="resume.html" aria-label="Resume analysis"><span class="sidebar-icon">▤</span><span class="sidebar-text">Resume analysis</span></a>
+            <a href="interview.html" aria-label="Mock interview"><span class="sidebar-icon">◉</span><span class="sidebar-text">Mock interview</span></a>
+            <a href="report.html" aria-label="Performance report"><span class="sidebar-icon">▥</span><span class="sidebar-text">Performance report</span></a>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="sidebar-user">
+                <span class="user-avatar" id="sidebarAvatar">HG</span>
+                <span><strong id="sidebarUserName">Your workspace</strong><small>Candidate profile</small></span>
+            </div>
+        </div>
+    </aside>
+
+    <div class="app-main">
+        <div class="app-topbar">
+            <span class="topbar-label">Workspace <strong>/ Overview</strong></span>
+            <a href="login.html" class="primary-btn topbar-cta">Account</a>
+        </div>
+        <main class="page-container">
+            <section class="welcome-banner">
+                <div class="welcome-copy">
+                    <span class="heading-kicker">Your preparation hub</span>
+                    <h1>Welcome back, <span id="candidateGreeting">there</span></h1>
+                    <p>Make today count. Pick up where you left off or start a new practice session.</p>
+                    <span class="welcome-role" id="welcomeRole">Add a target role in your profile</span>
+                </div>
+                <a href="interview.html" class="primary-btn welcome-cta">Start a practice session <span aria-hidden="true">→</span></a>
+            </section>
+
+            <section class="section-block dashboard-grid" aria-label="Profile and recent activity">
+                <div class="dashboard-card">
+                    <div class="panel-heading">
+                        <div><h2>Candidate profile</h2><p>Personalize your question generation.</p></div>
+                        <span class="feature-icon">✦</span>
+                    </div>
+                    <div class="profile-grid">
+                        <div>
+                            <label for="candidateName">Your name</label>
+                            <input type="text" id="candidateName" placeholder="Enter your name" autocomplete="name">
+                        </div>
+                        <div>
+                            <label for="jobRole">Target job role</label>
+                            <input type="text" id="jobRole" placeholder="Example: Data Analyst">
+                        </div>
+                        <div class="profile-action">
+                            <button class="primary-btn" onclick="saveProfile()" type="button">Save profile</button>
+                            <p id="profileMessage" role="status" aria-live="polite"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-card">
+                    <div class="panel-heading">
+                        <div><h2>Recent activity</h2><p>Your saved practice progress.</p></div>
+                        <span class="feature-icon">◷</span>
+                    </div>
+                    <div class="activity-card">
+                        <span class="activity-dot" aria-hidden="true"></span>
+                        <p id="activitySummary">Your interview practice activity will appear here after your first session.</p>
+                    </div>
+                    <label for="languageSelect">Interview language</label>
+                    <select id="languageSelect">
+                        <option value="English">English</option>
+                        <option value="Telugu">Telugu</option>
+                        <option value="Hindi">Hindi</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Kannada">Kannada</option>
+                    </select>
+                    <p id="languageMessage" role="status" aria-live="polite">Selected language: English</p>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="panel-heading">
+                    <div><h2>Preparation progress</h2><p>Jump into any part of your interview journey.</p></div>
+                </div>
+                <div class="stat-grid">
+                    <article class="dashboard-card stat-card">
+                        <span class="stat-label">01 / PROFILE</span>
+                        <h3>Resume analysis</h3><p>Compare your experience with a target role.</p>
+                        <div class="progress-bar" role="progressbar" aria-label="Resume analysis progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="resumeProgress" style="width: 0%"></div></div>
+                        <p class="progress-caption" id="resumeProgressLabel">Not started</p>
+                        <a href="resume.html" class="primary-btn">Analyze resume <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="dashboard-card stat-card">
+                        <span class="stat-label">02 / PRACTICE</span>
+                        <h3>Mock interview</h3><p>Practice role-aware questions with your AI interviewer.</p>
+                        <div class="progress-bar" role="progressbar" aria-label="Mock interview progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="interviewDashboardProgress" style="width: 0%"></div></div>
+                        <p class="progress-caption" id="interviewProgressLabel">Not started</p>
+                        <a href="interview.html" class="primary-btn">Start interview <span aria-hidden="true">→</span></a>
+                    </article>
+                    <article class="dashboard-card stat-card">
+                        <span class="stat-label">03 / REFLECT</span>
+                        <h3>Performance report</h3><p>Review your practice summary and next steps.</p>
+                        <div class="progress-bar" role="progressbar" aria-label="Performance report progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progress-fill" id="reportProgress" style="width: 0%"></div></div>
+                        <p class="progress-caption" id="reportProgressLabel">Complete an interview to unlock</p>
+                        <a href="report.html" class="primary-btn">View report <span aria-hidden="true">→</span></a>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="panel-heading">
+                    <div><h2>Choose your interview mode</h2><p>Practice the way that feels natural to you.</p></div>
+                </div>
+                <div class="features-grid">
+                    <article class="feature-card"><div class="feature-icon">⌨</div><h3>Text interview</h3><p>Take your time to type thoughtful answers and work through each question.</p><br><a href="interview.html?mode=text" class="secondary-btn">Practice with text <span aria-hidden="true">→</span></a></article>
+                    <article class="feature-card"><div class="feature-icon">🎙</div><h3>Voice interview</h3><p>Listen to each question and respond using your microphone.</p><br><a href="interview.html?mode=voice" class="secondary-btn">Practice with voice <span aria-hidden="true">→</span></a></article>
+                </div>
+            </section>
+
+            <section class="section-block">
+                <div class="panel-heading">
+                    <div><h2>Your AI preparation team</h2><p>Specialized agents support the different steps of your preparation.</p></div>
+                </div>
+                <div class="agent-grid">
+                    <article class="feature-card"><div class="feature-icon">⌕</div><h3>Research agent</h3><p>Explores role-related topics.</p></article>
+                    <article class="feature-card"><div class="feature-icon">✧</div><h3>Question agent</h3><p>Generates practice questions.</p></article>
+                    <article class="feature-card"><div class="feature-icon">◉</div><h3>Mock interview agent</h3><p>Guides your practice session.</p></article>
+                    <article class="feature-card"><div class="feature-icon">▥</div><h3>Evaluation agent</h3><p>Supports answer evaluation.</p></article>
+                    <article class="feature-card"><div class="feature-icon">↗</div><h3>Feedback agent</h3><p>Helps organize next steps.</p></article>
+                </div>
+            </section>
+        </main>
+        <footer><p>© 2026 HireGenius | AI Interview Preparation Assistant</p></footer>
+    </div>
+</div>
+<script src="js/dashboard.js"></script>
+</body>
+</html>
