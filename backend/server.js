@@ -41,6 +41,6 @@ app.get("/test-gemini", async (req, res) => {
     }
 });
 
-app.listen(PORT, () => {
-    console.log(`HireGenius server running at http://localhost:${PORT}`);
+app.listen(PORT, "0.0.0.0", () => {
+    console.log(`HireGenius server running on port ${PORT}`);
 });
