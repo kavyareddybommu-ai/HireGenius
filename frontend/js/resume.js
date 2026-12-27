@@ -1,4 +1,4 @@
-const RESUME_ANALYZE_URL = "http://localhost:5000/api/resume/analyze";
+const RESUME_ANALYZE_URL = "https://hiregenius-041k.onrender.com/api/resume/analyze";
 const MAX_RESUME_SIZE = 5 * 1024 * 1024;
 const resumeFile = document.getElementById("resumeFile");
 const resumeFileName = document.getElementById("resumeFileName");
@@ -329,10 +329,10 @@ analyzeBtn.addEventListener("click", async () => {
         showMessage(
             "error",
             isConnectionError
-                ? "Could not connect to the HireGenius backend. Make sure it is running at http://localhost:5000 and try again."
+                ? "Could not connect to the HireGenius backend. Make sure it is running at https://hiregenius-041k.onrender.com and try again."
                 : error.message
         );
     } finally {
         setLoading(false);
     }
-});
+})

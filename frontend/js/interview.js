@@ -101,7 +101,7 @@ startBtn.addEventListener("click", async function () {
 
     try {
         const response = await fetch(
-            "http://localhost:5000/api/questions/generate",
+            "https://hiregenius-041k.onrender.com/api/questions/generate",
             {
                 method: "POST",
                 headers: {
