@@ -1,4 +1,4 @@
-const RESUME_ANALYZE_URL = "https://hiregenius-041k.onrender.com/api/resume/analyze";
+const RESUME_ANALYZE_URL = "http://localhost:5000/api/resume/analyze";
 const MAX_RESUME_SIZE = 5 * 1024 * 1024;
 const resumeFile = document.getElementById("resumeFile");
 const resumeFileName = document.getElementById("resumeFileName");

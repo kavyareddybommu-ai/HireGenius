@@ -1,7 +1,7 @@
 
 const express = require("express");
 const multer = require("multer");
-const pdfParse = require("pdf-parse");
+const { PDFParse } = require("pdf-parse");
 const mammoth = require("mammoth");
 
 const { analyzeResume } = require("../agents/resumeAgent");
@@ -53,8 +53,12 @@ router.post("/analyze", upload.single("resume"), async (req, res) => {
 
         // Extract text from PDF
         if (req.file.originalname.toLowerCase().endsWith(".pdf")) {
-            const pdfData = await pdfParse(req.file.buffer);
-            resumeText = pdfData.text;
+            const parser = new PDFParse({
+                data: new Uint8Array(req.file.buffer)
+           });
+           const pdfData = await parser.getText();
+           resumeText = pdfData.text;
+            await parser.destroy();
         }
 
         // Extract text from DOCX
